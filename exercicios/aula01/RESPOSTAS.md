@@ -3,8 +3,8 @@
 **Aluno:** Jefferson Tadeu dos Santos  
 **Disciplina:** Redes e Cloud Computing (`F105414`)
 
-> [!WARNING]
-> **Bônus incompleto:** professor, como eu falei no bônus, a primeira medição já foi realizada pela manhã, às **08:50:12 de 26/08/2026**. O restante ainda não foi feito, pois ontem, que eu já tinha comecado pela tarde (podia já ter adiantado o da tarde e noite, e hoje pegava a medição da manhã), mas acabei só vendo que tinha que ser em horários diferentes quando tinha terminado as partes A, B, C e D, então perdi a oportunidade. NEsse caso vou enviar ela incompleta, mas pretendo enviar ela completa assim que bater os horários. Como a entrega é no tempo previsto, acredito que não tenha problemas. Caso isso não seja permitido, pode considerar ela incompleta mesmo, como de fato está.
+> [!NOTE]
+> **Bônus ATUALIZADO:** as três medições foram realizadas em 26/08/2026 às **08:50:12**, **17:41:11** e **22:30:35**. No primeiro PR ele estava incompleto, mas nesse, que já consegui bater o horário, consegui finalizar.
 > ➜ [Ir para a seção do bônus](#bonus-pendente)
 
 ## Parte A; Linha do tempo comentada
@@ -758,15 +758,22 @@ O **P5 — ausência de monitoração — também possui alta urgência operacio
 
 Usei somente as especificações da **Conecta Agreste** que tive disponível em `projeto/README.md`. Não foram acrescentei números de custos, duração de incidentes ou quantidade de usuários que não estejam informados no caso ou diretamente calculáveis a partir dele. Não sei se essa é a melhor prática, mas das atividades que fiz geralmente quando trato para al[em do] enunciado isso parece me penalizar, então fiquei bem restrito, mas claro, é bem mais fácil analisar.
 
+
 <a id="bonus-pendente"></a>
 
 ## 🎁 Bônus — Comparação do caminho em três momentos do dia
 
-> 📷 [Ver print da medição](#evidencia-bonus)
+> 📷 [Ver print das três medições](#evidencia-bonus)
 
-Escolhi como destino `www.unit.br`. Entendi que devo executar o `traceroute` para o mesmo endereço em três momentos diferentes do dia e comparar o caminho percorrido, o número de saltos e os atrasos observados.
+Escolhi como destino `www.unit.br` e executei o `traceroute` em três momentos diferentes do mesmo dia: pela manhã, à tarde e à noite. O objetivo foi comparar se o caminho percorrido, a quantidade de saltos e os atrasos observados apresentariam alguma mudança ao longo do dia.
 
-A primeira medição foi realizada na manhã (hoje) do dia **26 de agosto de 2026, às 08:50:12**. As medições da tarde e da noite serão realizadas posteriormente, e esta seção será atualizada com os respectivos resultados e com a comparação final entre os três horários. Comecei a atividade ontem pela tarde e só continuei tarde pela noite, quando cheguei da faculdade. N
+As três medições foram realizadas em **26 de agosto de 2026**, nos seguintes horários:
+
+| Período | Horário | Endereço resolvido | Destino alcançado em |
+|---|---:|---|---:|
+| Manhã | 08:50:12 | `199.60.103.2` | 11 saltos |
+| Tarde | 17:41:11 | `199.60.103.254` | 11 saltos |
+| Noite | 22:30:35 | `199.60.103.254` | 11 saltos |
 
 <a id="saida-bonus"></a>
 
@@ -780,7 +787,8 @@ traceroute www.unit.br
 ```
 
 Saída:
-```
+
+```text
 qua 26 ago 2026 08:50:12 -03
 traceroute to www.unit.br (199.60.103.2), 30 hops max, 60 byte packets
  1  _gateway (192.168.1.1)  3.815 ms  4.033 ms  4.020 ms
@@ -796,7 +804,140 @@ traceroute to www.unit.br (199.60.103.2), 30 hops max, 60 byte packets
 11  199.60.103.2 (199.60.103.2)  47.129 ms  47.707 ms  43.745 ms
 ```
 
----
+### Medição 2 — Tarde
+
+Comandos executados:
+
+```bash
+date
+traceroute www.unit.br
+```
+
+Saída:
+
+```text
+qua 26 ago 2026 17:41:11 -03
+traceroute to www.unit.br (199.60.103.254), 30 hops max, 60 byte packets
+ 1  _gateway (192.168.1.1)  4.269 ms  4.200 ms  4.431 ms
+ 2  100.64.0.1 (100.64.0.1)  8.233 ms  8.219 ms  8.408 ms
+ 3  172.16.11.2 (172.16.11.2)  8.429 ms  8.565 ms  8.615 ms
+ 4  172.16.201.6 (172.16.201.6)  4.511 ms  4.497 ms  4.485 ms
+ 5  172.16.201.1 (172.16.201.1)  8.687 ms  8.886 ms  8.838 ms
+ 6  * * *
+ 7  8.243.49.181 (8.243.49.181)  3.484 ms  3.502 ms  3.374 ms
+ 8  ae3.3601.ebr2.sap1.ciriontechnologies.net (200.189.213.22)  39.047 ms  39.024 ms  39.004 ms
+ 9  8.243.34.126 (8.243.34.126)  56.578 ms *  52.766 ms
+10  172.68.16.129 (172.68.16.129)  55.767 ms 172.68.16.115 (172.68.16.115)  63.040 ms 172.68.16.131 (172.68.16.131)  54.127 ms
+11  199.60.103.254 (199.60.103.254)  53.903 ms  53.883 ms  52.319 ms
+```
+
+### Medição 3 — Noite
+
+Comandos executados:
+
+```bash
+date
+traceroute www.unit.br
+```
+
+Saída:
+
+```text
+qua 26 ago 2026 22:30:35 -03
+traceroute to www.unit.br (199.60.103.254), 30 hops max, 60 byte packets
+ 1  _gateway (192.168.1.1)  4.078 ms  4.186 ms  4.173 ms
+ 2  100.64.0.1 (100.64.0.1)  4.135 ms  4.299 ms  5.364 ms
+ 3  172.16.11.2 (172.16.11.2)  5.352 ms  5.321 ms  5.308 ms
+ 4  172.16.201.6 (172.16.201.6)  4.425 ms  4.413 ms  4.513 ms
+ 5  172.16.201.1 (172.16.201.1)  5.213 ms  5.181 ms  5.957 ms
+ 6  * * *
+ 7  8.243.49.181 (8.243.49.181)  3.641 ms  3.626 ms  3.611 ms
+ 8  ae3.3601.ebr2.sap1.ciriontechnologies.net (200.189.213.22)  39.124 ms  39.108 ms  47.190 ms
+ 9  8.243.34.126 (8.243.34.126)  45.273 ms  45.258 ms  45.304 ms
+10  172.68.16.107 (172.68.16.107)  45.686 ms 172.68.16.99 (172.68.16.99)  52.777 ms 172.68.16.103 (172.68.16.103)  45.659 ms
+11  199.60.103.254 (199.60.103.254)  46.513 ms  46.578 ms  44.528 ms
+```
+
+### Comparação das três medições
+
+Nas três medições o destino foi alcançado em **11 saltos**, então a quantidade total de saltos não mudou.
+
+A parte principal do caminho também permaneceu bastante estável. Do primeiro ao oitavo salto aparecem essencialmente os mesmos equipamentos:
+
+1. `_gateway (192.168.1.1)`;
+2. `100.64.0.1`;
+3. `172.16.11.2`;
+4. `172.16.201.6`;
+5. `172.16.201.1`;
+6. `* * *`;
+7. `8.243.49.181`;
+8. `ae3.3601.ebr2.sap1.ciriontechnologies.net (200.189.213.22)`.
+
+Portanto não ocorreu uma mudança completa da rota entre manhã, tarde e noite. Porém, também não diria que as três execuções foram absolutamente idênticas.
+
+Um primeiro detalhe foi a própria resolução de `www.unit.br`. Pela manhã o hostname foi resolvido para:
+
+`199.60.103.2`
+
+Já à tarde e à noite foi resolvido para:
+
+`199.60.103.254`
+
+Ou seja, executei o mesmo nome de destino nas três medições, mas o serviço de resolução direcionou a primeira execução para um endereço e as outras duas para outro endereço.
+
+Também ocorreram diferenças mais próximas do destino, principalmente no salto 10:
+
+**Manhã:**
+
+`172.68.16.93`, `172.68.16.115` e `172.68.16.33`
+
+**Tarde:**
+
+`172.68.16.129`, `172.68.16.115` e `172.68.16.131`
+
+**Noite:**
+
+`172.68.16.107`, `172.68.16.99` e `172.68.16.103`
+
+Então a rota principal até a infraestrutura mais próxima do destino permaneceu bastante parecida, mas houve variação entre os equipamentos apresentados na parte final.
+
+### Comparação dos atrasos
+
+Considerando as três respostas apresentadas pelo último salto de cada execução:
+
+| Período | RTT mínimo no destino | RTT médio aproximado | RTT máximo no destino |
+|---|---:|---:|---:|
+| Manhã | 43.745 ms | 46.194 ms | 47.707 ms |
+| Tarde | 52.319 ms | 53.368 ms | 53.903 ms |
+| Noite | 44.528 ms | 45.873 ms | 46.578 ms |
+
+A medição da **tarde apresentou o maior atraso no destino**, com aproximadamente `53.368 ms` de média entre as três respostas do último salto.
+
+Pela manhã a média aproximada ficou em `46.194 ms`, enquanto à noite ficou em `45.873 ms`.
+
+Então, apesar de o número de saltos e a maior parte do caminho terem permanecido iguais, o atraso não permaneceu constante. Isso mostra que utilizar o mesmo caminho aparente não significa que cada pacote encontrará exatamente as mesmas condições. Filas, carga dos equipamentos, tráfego concorrente e outras condições da rede podem variar ao longo do dia.
+
+### O caminho mudou?
+
+Diria que **não houve uma mudança significativa na rota principal**, porque os primeiros oito saltos foram praticamente os mesmos e o destino continuou sendo alcançado no salto 11.
+
+Por outro lado, houve **variações na parte final do caminho**, além da mudança do endereço IP retornado para `www.unit.br` entre a manhã e as outras duas medições.
+
+Portanto, a resposta que considero mais precisa é que o caminho permaneceu majoritariamente estável, mas não foi absolutamente idêntico nas três execuções.
+
+### Se o caminho mudou sem eu configurar nada, quem decide o caminho?
+
+As pequenas diferenças observadas mostram que eu não determino manualmente todo o caminho entre minha máquina e o destino. Meu computador conhece inicialmente seu gateway e envia o tráfego para ele; a partir daí, os equipamentos e redes envolvidos no percurso tomam decisões de encaminhamento de acordo com suas tabelas de roteamento, políticas e infraestrutura disponível.
+
+Além disso, nesse teste o próprio hostname `www.unit.br` resolveu para endereços diferentes ao longo do dia, mostrando que também existem mecanismos na infraestrutura do serviço que podem direcionar o usuário para destinos diferentes sem que eu altere o comando executado.
+
+### O fato de grande parte do caminho não ter mudado contradiz a comutação de pacotes?
+
+Não. A comutação de pacotes não significa que os pacotes obrigatoriamente precisam utilizar caminhos diferentes a cada execução.
+
+Uma rede de pacotes pode manter a mesma rota durante bastante tempo enquanto aquela continuar sendo a rota selecionada pelos mecanismos de roteamento. O fato de os mesmos saltos aparecerem nas três medições significa somente que, durante os horários observados, a rota principal permaneceu estável.
+
+Portanto, uma rota que não muda não transforma a comunicação em comutação de circuitos. Na comutação de pacotes os recursos continuam sendo compartilhados e os pacotes continuam sendo encaminhados pela infraestrutura da rede sem que exista necessariamente um circuito exclusivo reservado de ponta a ponta para aquela comunicação.
 
 ## Evidências visuais — prints do terminal
 
@@ -851,9 +992,9 @@ As saídas completas do terminal deixei todas aqui, em ordem e organziadas.
 <td></td>
 <td align="center" width="33%">
 <a id="evidencia-bonus"></a>
-<a href="./evidencias/bonus-manha.png"><img src="./evidencias/bonus-manha.png" width="220"></a><br>
-<strong>Bônus — medição da manhã</strong><br>
-<sub><code>date</code> e <code>traceroute www.unit.br</code> realizados às 08:50:12.</sub><br>
+<a href="./evidencias/bonus-tres-medicoes.png"><img src="./evidencias/bonus-tres-medicoes.png" width="220"></a><br>
+<strong>Bônus — três medições</strong><br>
+<sub><code>traceroute www.unit.br</code> pela manhã, tarde e noite.</sub><br>
 <a href="#saida-bonus">Voltar para o bônus</a>
 </td>
 <td></td>
